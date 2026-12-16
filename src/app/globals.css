@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+
+  /* Brand: deep pine green with a warm clay accent */
+  --color-brand-50: #eef7f4;
+  --color-brand-100: #d5ece4;
+  --color-brand-200: #acd8ca;
+  --color-brand-300: #78bca8;
+  --color-brand-400: #4a9c86;
+  --color-brand-500: #2e806b;
+  --color-brand-600: #216756;
+  --color-brand-700: #1c5347;
+  --color-brand-800: #18433a;
+  --color-brand-900: #143831;
+  --color-brand-950: #0b201c;
+
+  --color-clay-50: #fdf5ef;
+  --color-clay-100: #fae7d9;
+  --color-clay-400: #e08a57;
+  --color-clay-500: #d26a34;
+  --color-clay-600: #b9542a;
+  --color-clay-700: #9a4124;
+
+  /* Public website: limestone, pine and acacia-sun */
+  --color-site-paper: #f1f4f0;
+  --color-site-card: #fbfcfa;
+  --color-site-ink: #10241f;
+  --color-site-muted: #56665f;
+  --color-site-line: #d3dbd5;
+  --color-site-pine: #1c5347;
+  --color-site-deep: #0f3029;
+  --color-site-sun: #edbd45;
+  --color-site-sea: #dbe9e3;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-stone-100);
+  color: var(--color-stone-900);
+}
+
+/* Tabular numbers everywhere money / counts are shown */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Thin scrollbars for the calendar timeline */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-stone-300) transparent;
+}
+
+/* The website's display type: Fraunces with a soft, wonky optical setting */
+.site-display {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+  letter-spacing: -0.02em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-rise {
+    animation: site-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @keyframes site-rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+}
+
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+  }
+  body {
+    background: white;
+  }
+}
